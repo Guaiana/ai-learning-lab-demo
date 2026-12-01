@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#0c2445"/>
+<title>Cargo Stack | Cargo Arcade · AI Learning Lab</title>
+<style>
+:root{--navy:#0b2444;--ink:#132a49;--navy2:#17385f;--blue:#cde9f9;--orange:#f47d35;--orange-dark:#bb5218;--cream:#fff8eb;--sky:#e9f7fe;--white:#fff;--line:#bed7e8;--muted:#60748a;--green:#15856b;--red:#cf534a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 84% 7%,#d1efff 0 11%,transparent 34%),linear-gradient(180deg,#cde9fb 0%,#e9f5fc 54%,#fff5e8 100%);}
+button{font:inherit;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:4px solid #f8b457;outline-offset:3px}
+.top{background:var(--navy);color:#fff;border-bottom:6px solid var(--orange)}
+.top-inner{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center;min-width:0}.brandmark{background:#ffb13c;color:#12284a;font-weight:1000;font-size:19px;border:3px solid #fff;border-radius:8px;box-shadow:4px 4px 0 #314e72;display:grid;place-items:center;min-width:54px;height:47px;font-family:monospace}.brand strong{display:block;font-size:13px;letter-spacing:.16em}.brand small{font-size:11px;color:#b9cee4;font-weight:700;letter-spacing:.08em}.top-pill{border:2px solid #789bc0;border-radius:8px;padding:8px 11px;background:#1f456e;letter-spacing:.07em;font-weight:900;font-size:12px}
+.main{max-width:1180px;margin:0 auto;padding:24px 20px 36px}.eyebrow{font-weight:900;color:#c45c19;letter-spacing:.14em;font-size:12px}.intro{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap}.intro h1{font-size:clamp(34px,5vw,55px);line-height:1.04;letter-spacing:-.045em;margin:8px 0 10px}.intro p{margin:0 0 19px;max-width:760px;color:#4e6882;font-size:16px;line-height:1.5}.flight-tag{font:900 15px/1.2 monospace;border:2px solid #c18e65;border-radius:10px;background:#fff9ee;color:#8e4e25;padding:11px 15px;margin-bottom:16px;transform:rotate(2deg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}.stat{background:#fff;border:2px solid var(--line);border-radius:11px;padding:11px 16px;box-shadow:3px 4px 0 #c0d8e6}.stat span{display:block;font-size:10px;color:#5e7691;font-weight:900;letter-spacing:.11em}.stat b{display:block;font:900 24px/1.3 monospace;color:#173c6b;margin-top:3px}.stat.orange b{color:#bd4d14}
+.layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.68fr);gap:17px;align-items:stretch}
+.board-panel,.side-panel{background:#fff;border:3px solid var(--navy);border-radius:15px;box-shadow:6px 6px 0 #0c2644,10px 12px 26px #162d4440;overflow:hidden}
+.panel-hd{background:#1b3d68;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;border-bottom:5px solid #f47d35;font-weight:900;font-size:13px;letter-spacing:.07em}.panel-hd .mini{font-size:11px;color:#c7d9e8}
+.stage{background:radial-gradient(circle at 30% 5%,#2c597d 0%,#102d50 65%);position:relative;padding:12px 12px 17px}
+canvas#hold{width:100%;height:auto;display:block;cursor:crosshair;image-rendering:pixelated;touch-action:manipulation;max-height:570px}
+.board-foot{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:11px 15px;background:#e8f4fd;border-top:3px solid #bad6e8;color:#496681;font-size:12px;flex-wrap:wrap}.board-foot strong{color:#153e70}.progress{height:13px;background:#d4e4ee;border:2px solid #729db8;border-radius:10px;overflow:hidden;margin:10px 16px 16px}.progress>div{height:100%;width:0;background:repeating-linear-gradient(45deg,#f47d35 0 11px,#f9a951 11px 22px);transition:width .25s}
+.side-body{padding:18px}.side-eyebrow{font-size:10px;color:#c25925;letter-spacing:.13em;font-weight:900}.side-body h2{margin:5px 0 7px;font-size:22px;letter-spacing:-.03em}.side-body p{margin:0;color:#526c81;font-size:13px;line-height:1.55}.crate-card{background:#e8f4fc;border:2px solid #b1cfe0;border-radius:12px;margin:16px 0 13px;padding:13px 10px 7px;text-align:center}.crate-card h3{margin:0 0 5px;font:900 16px/1.2 monospace;color:#17385f;letter-spacing:.06em}.crate-card small{font-size:11px;color:#566d83}.crate-preview{width:190px;height:146px;max-width:100%;margin:1px auto 4px;display:block;image-rendering:pixelated}
+.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:2px solid #10294a;color:#fff;background:#1f4b7f;border-radius:9px;min-height:46px;padding:10px 12px;font-weight:900;font-size:13px;box-shadow:3px 3px 0 #8eabc0}.btn:hover:not(:disabled){filter:brightness(1.09);transform:translateY(-1px)}.btn:active:not(:disabled){transform:translate(1px,2px);box-shadow:1px 1px 0 #8eabc0}.btn.primary{background:#f47d35;color:#142744}.btn.outline{color:#17385f;background:#fff;box-shadow:none}.btn.full{grid-column:span 2}.btn:disabled{opacity:.42;cursor:not-allowed}.helper-note{font-size:11px;color:#6c7f92;line-height:1.5;margin:12px 2px}
+.hint-strip{padding:12px 13px;background:#fff9e9;border:1px solid #ead8aa;border-radius:9px;color:#685d3d;font-size:12px;line-height:1.4;margin-top:15px;min-height:43px}.hint-strip b{color:#a75316}.note{border-top:1px solid #e1edf6;margin-top:14px;padding-top:13px;font-size:11px;color:#6d8496;line-height:1.5}
+.footer{margin:25px 3px 0;color:#627e91;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer b{color:#314d6c}
+.overlay{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#071b32be;padding:16px}.overlay[hidden]{display:none}.modal{width:min(510px,96vw);background:#fff;border:4px solid #142c4b;border-radius:17px;box-shadow:10px 12px 0 #081829;padding:0;overflow:hidden}.modal-head{background:#142c4b;color:#fff;padding:19px 24px;border-bottom:5px solid #f47d35;font-size:12px;letter-spacing:.1em;font-weight:900}.modal-body{padding:25px}.modal h2{font-size:34px;line-height:1.1;margin:0 0 13px;color:#10294b}.modal p{line-height:1.56;color:#516c83;margin:0 0 15px}.modal ul{margin:0 0 21px;padding-left:22px;color:#25496f;line-height:1.8;font-size:14px}.modal .btn{width:100%;font-size:16px;padding:13px}.modal .score-big{font:900 48px/1.15 monospace;color:#e36f2c;margin:12px 0}.modal .result-tag{display:inline-block;background:#e7f6ec;color:#10795d;border-radius:9px;padding:8px 12px;font-weight:900;margin-bottom:16px}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#102c50;color:#fff;border:2px solid #ffb761;box-shadow:3px 4px 0 #071a2d;border-radius:10px;padding:12px 18px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:90vw;text-align:center}.toast.show{opacity:1}
+@media (max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}.side-panel{margin-bottom:6px}.side-body{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}.side-intro{grid-column:1/-1}.crate-card{grid-column:1;margin:14px 0}.side-actions{grid-column:2;align-self:center}.hint-strip,.note{grid-column:1/-1}.crate-preview{height:120px}.stats{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:540px){.top-inner{padding:11px 13px}.brandmark{min-width:40px;height:40px;font-size:14px}.top-pill{font-size:10px;padding:6px}.main{padding:17px 11px 29px}.intro h1{font-size:36px}.stats{gap:6px}.stat{padding:8px 9px}.stat span{font-size:9px}.stat b{font-size:19px}.board-panel,.side-panel{box-shadow:3px 4px 0 #0c2644}.stage{padding:3px}.side-body{display:block}.crate-card{margin:12px 0}.button-grid{grid-template-columns:1fr 1fr}.modal h2{font-size:29px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><div class="brandmark">LD3</div><div><strong>AI LEARNING LAB</strong><small>CARGO ARCADE · GAME 01</small></div></div><div class="top-pill">CARGO STACK · DEMO</div></div></header>
+<main class="main">
+  <div class="intro"><div><div class="eyebrow">ONE CONTAINER · ONE MISSION · MANY BOXES</div><h1>Load the LD3!</h1><p>Rotate and place your cargo pieces inside the container. Fit them together, leave fewer gaps, and see how efficiently you can load the hold.</p></div><div class="flight-tag">FLIGHT LH 2027 · BOARDING</div></div>
+  <div class="stats">
+    <div class="stat orange"><span>SPACE USED</span><b id="util">0%</b></div>
+    <div class="stat"><span>CARGO LOADED</span><b id="loaded">0 / 14</b></div>
+    <div class="stat"><span>ARCADE SCORE</span><b id="score">0000</b></div>
+    <div class="stat"><span>SKIPS LEFT</span><b id="skips">2</b></div>
+  </div>
+  <div class="layout">
+    <section class="board-panel" aria-label="Cargo hold puzzle">
+      <div class="panel-hd"><span>LD3 CARGO HOLD <span class="mini">/ AKE 0417</span></span><span class="mini">ARRANGE · ROTATE · LOAD</span></div>
+      <div class="stage"><canvas id="hold" width="640" height="515" tabindex="0" aria-label="Playable LD3 container loading grid, click a cell to place the selected cargo piece"></canvas></div>
+      <div class="board-foot"><span>Click an empty cell to load the next piece.</span><strong id="feedback">Ready for loading</strong></div>
+      <div class="progress"><div id="fillBar"></div></div>
+    </section>
+    <aside class="side-panel" aria-label="Cargo controls">
+      <div class="panel-hd">NEXT SHIPMENT <span class="mini" id="shipmentNumber">01 / 14</span></div>
+      <div class="side-body">
+        <div class="side-intro"><div class="side-eyebrow">THE LOADING DESK</div><h2 id="pieceTitle">Package ready</h2><p id="pieceDesc">Choose a spot on the grid, then click to load.</p></div>
+        <div class="crate-card"><h3 id="pieceLabel">GEN-01</h3><canvas class="crate-preview" id="piecePreview" width="190" height="146" aria-label="Next cargo piece"></canvas><small id="pieceSize">4 loading units</small></div>
+        <div class="side-actions"><div class="button-grid">
+          <button type="button" class="btn primary" id="rotate">↻ ROTATE <span aria-hidden="true">(R)</span></button>
+          <button type="button" class="btn outline" id="hint">◎ FIND A SPOT</button>
+          <button type="button" class="btn outline" id="skip">SKIP BOX (2)</button>
+          <button type="button" class="btn" id="finish">FINISH RUN</button>
+          <button type="button" class="btn full" id="newGame">↻ NEW CONTAINER</button>
+        </div><div class="helper-note">Tip: On a computer, press <b>R</b> to rotate. On touchscreens, tap <b>ROTATE</b>, then tap the container.</div></div>
+        <div class="hint-strip" id="tip"><b>Loading tip:</b> Pack larger shapes near the bottom and avoid isolated gaps.</div>
+        <div class="note">A playful, fictional arcade demo. This is <strong>not</strong> real ULD load planning, weight-and-balance calculation, or an AI model. The hint uses a simple search rule.</div>
+      </div>
+    </aside>
+  </div>
+  <div class="footer"><span><b>GUAiANA + FRIENDS · LEARNING EXPERIENCE PROTOTYPE</b></span><span>No logins. No data uploads. No external services.</span></div>
+</main>
+<div class="overlay" id="startOverlay"><div class="modal" role="dialog" aria-modal="true" aria-label="Cargo Stack instructions"><div class="modal-head">CARGO ARCADE · BOARDING PASS</div><div class="modal-body"><h2>Ready to load?</h2><p>Welcome to Cargo Stack. Your mission: fit 14 fictional cargo pieces into a stylized LD3 container.</p><ul><li><b>Rotate</b> the selected cargo piece.</li><li><b>Click or tap</b> a valid spot in the hold.</li><li><b>Find a spot</b> gives you an optional rule-based hint.</li><li>Try to reach <b>60% utilisation</b> before you finish.</li></ul><button class="btn primary" id="startBtn">START LOADING →</button></div></div></div>
+<div class="overlay" id="endOverlay" hidden><div class="modal" role="dialog" aria-modal="true" aria-label="Cargo Stack result"><div class="modal-head">CARGO ARCADE · LOAD REPORT</div><div class="modal-body"><h2 id="endTitle">Cargo delivered!</h2><p id="endSubtitle">Your loading summary.</p><div class="score-big" id="endScore">0000 PTS</div><div class="result-tag" id="endTag">MISSION COMPLETE</div><p id="endStats"></p><p><b>One thought:</b> What helped most: trying different combinations, planning ahead, or using the suggested spot?</p><button class="btn primary" id="againBtn">LOAD ANOTHER CONTAINER →</button></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{'use strict';
+const COLS=10,ROWS=8,CELL=45,OX=83,OY=64,TOTAL=14;
+const canvas=document.getElementById('hold'),ctx=canvas.getContext('2d');
+const preview=document.getElementById('piecePreview'),pctx=preview.getContext('2d');
+const $=id=>document.getElementById(id);
+const COLORS=['#f5a444','#58b7cc','#ee795d','#f3c756','#9b84d1','#7fcb99','#e9a1bd'];
+const FORMS={O:[[0,0],[1,0],[0,1],[1,1]],I:[[0,0],[0,1],[0,2],[0,3]],L:[[0,0],[0,1],[0,2],[1,2]],T:[[0,0],[1,0],[2,0],[1,1]],S:[[1,0],[2,0],[0,1],[1,1]],J:[[1,0],[1,1],[0,2],[1,2]],Z:[[0,0],[1,0],[1,1],[2,1]]};
+const TYPES=['O','L','T','S','O','J','I','Z','T','O','L','J','S','I'];
+const CLASSES=['GEN','EXP','TEC','ECO','GEN','MED','EXP','TEC','PER','GEN','EXP','ECO','MED','GEN'];
+const allowed=(r,c)=>r>=0&&r<ROWS&&c>=0&&c<COLS&&!((r===0&&c>=7)||(r===1&&c>=8)||(r===2&&c>=9));
+const capacity=Array.from({length:ROWS},(_,r)=>Array.from({length:COLS},(_,c)=>+allowed(r,c))).flat().reduce((a,b)=>a+b,0);
+let board,current,placed,skips,finished,hover,hint,score,bonus,toastTimer,selectedIndex;
+function makeBox(i){return {kind:TYPES[i],category:CLASSES[i],color:COLORS[i%COLORS.length],id:String(i+1).padStart(2,'0'),cells:FORMS[TYPES[i]].map(p=>p.slice()),index:i};}
+function normalize(pts){const minx=Math.min(...pts.map(p=>p[0])),miny=Math.min(...pts.map(p=>p[1]));return pts.map(([x,y])=>[x-minx,y-miny]);}
+function rotated(pts){return normalize(pts.map(([x,y])=>[-y,x]));}
+function shapeSize(cells){return {w:Math.max(...cells.map(p=>p[0]))+1,h:Math.max(...cells.map(p=>p[1]))+1};}
+function occupied(){return board.flat().filter(x=>x!==null).length;}
+function pct(){return Math.round(100*occupied()/capacity);}
+function canFit(cells,r,c){return cells.every(([x,y])=>allowed(r+y,c+x)&&board[r+y][c+x]===null);}
+function validTargets(piece){if(!piece)return [];const o=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(canFit(piece.cells,r,c))o.push({r,c});}return o;}
+function pointScore(cells,r,c){let contacts=0, bottom=0;for(const [x,y] of cells){const rr=r+y,cc=c+x;bottom+=rr;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const nr=rr+dr,nc=cc+dc;if(!allowed(nr,nc)||board[nr][nc]!==null)contacts++;}}return contacts*16+bottom*1.2-c*0.6;}
+function bestFit(){if(!current)return null;let best=null;let cells=current.cells;for(let turn=0;turn<4;turn++){for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(canFit(cells,r,c)){const rank=pointScore(cells,r,c);if(!best||rank>best.rank)best={r,c,cells:cells.map(p=>p.slice()),rank,turn};}}cells=rotated(cells);}return best;}
+function px(x,y,w,h,fill,stroke){ctx.fillStyle=fill;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.strokeRect(Math.round(x)+1,Math.round(y)+1,Math.round(w)-2,Math.round(h)-2);}}
+function drawCargoTile(c,r,color,id,ghost=false,good=true){const x=OX+c*CELL,y=OY+r*CELL;if(ghost){ctx.globalAlpha=.72;px(x+3,y+3,CELL-6,CELL-6,good?'#6decc3':'#ff7770',good?'#c5ffe9':'#ffd2c5');ctx.globalAlpha=1;return;}
+px(x+2,y+2,CELL-4,CELL-4,'#102b4d');px(x+4,y+4,CELL-9,CELL-10,color);px(x+6,y+6,CELL-13,5,'#ffffff70');px(x+5,y+CELL-9,CELL-12,3,'#10284065');ctx.fillStyle='#15304a';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText(id,x+CELL/2,y+CELL/2+5);}
+function drawBackground(){ctx.clearRect(0,0,canvas.width,canvas.height);const grad=ctx.createLinearGradient(0,0,0,515);grad.addColorStop(0,'#2b5b82');grad.addColorStop(1,'#0d284c');ctx.fillStyle=grad;ctx.fillRect(0,0,640,515);
+// airport-themed pixel details
+ctx.globalAlpha=.15;ctx.fillStyle='#a5d6ef';for(let i=0;i<17;i++){px((i*73+29)%640,20+(i%3)*17,27+(i%2)*18,3,'#b3dcf6');}ctx.globalAlpha=1;
+ctx.textAlign='left';ctx.font='bold 13px monospace';ctx.fillStyle='#c2dfeb';ctx.fillText('LOAD BAY // AKE 0417',24,28);ctx.textAlign='right';ctx.fillStyle='#f9b36d';ctx.fillText('UNIT: LD3',609,28);
+// stylized slanted LD3 outline
+const p=[[OX-15,OY-14],[OX+7*CELL+6,OY-14],[OX+8*CELL+6,OY+CELL-14],[OX+9*CELL+6,OY+2*CELL-14],[OX+10*CELL+13,OY+3*CELL-14],[OX+10*CELL+13,OY+ROWS*CELL+13],[OX-15,OY+ROWS*CELL+13]];
+ctx.beginPath();p.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle='#152e4e';ctx.fill();ctx.strokeStyle='#ff9c49';ctx.lineWidth=8;ctx.stroke();ctx.strokeStyle='#9ac0d3';ctx.lineWidth=3;ctx.stroke();
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!allowed(r,c))continue;const x=OX+c*CELL,y=OY+r*CELL;px(x+1,y+1,CELL-2,CELL-2,(r+c)%2?'#254563':'#22405d','#315572');}
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t=board[r][c];if(t)drawCargoTile(c,r,t.color,t.id);} 
+if(hint){for(const [dx,dy] of hint.cells)drawCargoTile(hint.c+dx,hint.r+dy,'', '',true,true);}
+if(hover&&current&&!hint){const ok=canFit(current.cells,hover.r,hover.c);for(const [dx,dy] of current.cells){if(allowed(hover.r+dy,hover.c+dx))drawCargoTile(hover.c+dx,hover.r+dy,'','',true,ok);}}
+ctx.fillStyle='#a4c1d9';ctx.font='bold 12px monospace';ctx.textAlign='left';ctx.fillText('LOAD EFFICIENCY',25,483);ctx.fillStyle='#fdb774';ctx.textAlign='right';ctx.fillText(String(pct()).padStart(2,'0')+'%',610,483);
+}
+function drawPreview(){pctx.clearRect(0,0,190,146);if(!current){pctx.fillStyle='#365e83';pctx.font='bold 17px monospace';pctx.textAlign='center';pctx.fillText('ALL LOADED',95,72);return;}
+const dim=shapeSize(current.cells),size=Math.min(33,Math.floor(116/Math.max(dim.w,dim.h))),left=(190-dim.w*size)/2,top=(135-dim.h*size)/2;current.cells.forEach(([x,y])=>{const xx=left+x*size,yy=top+y*size;pctx.fillStyle='#173653';pctx.fillRect(xx+1,yy+1,size-2,size-2);pctx.fillStyle=current.color;pctx.fillRect(xx+3,yy+3,size-6,size-7);pctx.fillStyle='#ffffff88';pctx.fillRect(xx+5,yy+5,size-10,4);});}
+function notify(msg){const e=$('toast');e.textContent=msg;e.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove('show'),2100);}
+function update(){const util=pct();$('util').textContent=util+'%';$('loaded').textContent=placed+' / '+TOTAL;$('skips').textContent=skips;$('score').textContent=String(score).padStart(4,'0');$('fillBar').style.width=util+'%';$('rotate').disabled=finished||!current;$('hint').disabled=finished||!current;$('skip').disabled=finished||!current||skips===0;$('finish').disabled=finished;$('shipmentNumber').textContent=current?String(current.index+1).padStart(2,'0')+' / '+TOTAL:'COMPLETE';$('pieceTitle').textContent=current?'Cargo piece '+current.id:'Container checked';$('pieceLabel').textContent=current?current.category+'-'+current.id:'ALL LOADED';$('pieceSize').textContent=current?'4 cargo units · rotate to fit':'Great run!';$('pieceDesc').textContent=current?'Rotate the box, then click or tap inside the LD3 to load it.':'Review your score or start a new round.';$('skip').textContent='SKIP BOX ('+skips+')';$('feedback').textContent=hint?'Suggested fit shown':(finished?'Run complete':util>=60?'Ready for take-off':'Keep stacking');drawPreview();drawBackground();}
+function reset(showOverlay=true){board=Array.from({length:ROWS},()=>Array(COLS).fill(null));selectedIndex=0;current=makeBox(0);placed=0;skips=2;bonus=0;score=0;finished=false;hint=null;hover=null;$('hint').textContent='◎ FIND A SPOT';$('endOverlay').hidden=true;$('tip').innerHTML='<b>Loading tip:</b> Pack larger shapes near the bottom and avoid isolated gaps.';$('startOverlay').hidden=!showOverlay;update();}
+function nextPiece(){selectedIndex++;current=selectedIndex<TOTAL?makeBox(selectedIndex):null;clearHint();hover=null;if(!current){endRun();return;}if(!bestFit()){if(skips===0){notify('No more fitting spaces. Review your load.');endRun();return;}$('tip').innerHTML='<b>Tight squeeze:</b> This piece may not fit. Try rotating or use a skip.';}update();}
+function place(r,c,cells=current?.cells){if(finished||!current)return;if(!canFit(cells,r,c)){notify('Not enough space here. Try another position.');return;}const contact=pointScore(cells,r,c);for(const [x,y] of cells)board[r+y][c+x]={color:current.color,id:current.id};placed++;bonus+=Math.max(0,Math.round(contact/5));score=Math.max(0,Math.round(occupied()/capacity*1000)+placed*70+bonus);$('tip').innerHTML='<b>Nicely loaded!</b> '+current.category+'-'+current.id+' secured. '+(pct()>=60?'Target utilisation reached!':'Keep an eye on gaps.');nextPiece();}
+function rotate(){if(!current||finished)return;current.cells=rotated(current.cells);clearHint();drawPreview();drawBackground();}
+function showHint(){if(!current||finished)return;if(hint){const h=hint;current.cells=h.cells.map(p=>p.slice());place(h.r,h.c,h.cells);return;}hint=bestFit();if(!hint){notify('No fitting space found. Try SKIP BOX.');return;}$('tip').innerHTML='<b>Simple search hint:</b> Highlighted cells show a fitting location. Click <b>PLACE SUGGESTION</b> to use it.';$('hint').textContent='✓ PLACE SUGGESTION';drawBackground();}
+function clearHint(){hint=null;$('hint').textContent='◎ FIND A SPOT';}
+function skipPiece(){if(finished||!current||skips<=0)return;skips--;clearHint();$('tip').innerHTML='<b>Box deferred:</b> Another shipment is coming. Skips remaining: '+skips+'.';nextPiece();}
+function endRun(){if(finished)return;finished=true;current=null;clearHint();hover=null;update();const util=pct();$('endTitle').textContent=util>=60?'Cleared for take-off!':'Cargo run complete!';$('endSubtitle').textContent=util>=60?'Great packing. You reached the demo target.':'The container is ready for its loading report.';$('endScore').textContent=score+' PTS';$('endTag').textContent=util>=60?'TARGET REACHED':'TRY A DIFFERENT STRATEGY';$('endStats').textContent='Space used: '+util+'% · Packages loaded: '+placed+' of '+TOTAL+' · Unused slots: '+(capacity-occupied())+'.';$('endOverlay').hidden=false;}
+function canvasCoords(e){const rect=canvas.getBoundingClientRect();const scaleX=canvas.width/rect.width,scaleY=canvas.height/rect.height;return {c:Math.floor(( (e.clientX-rect.left)*scaleX-OX)/CELL),r:Math.floor(((e.clientY-rect.top)*scaleY-OY)/CELL)};}
+canvas.addEventListener('pointermove',e=>{if(finished||hint||!current)return;const {r,c}=canvasCoords(e);if(hover?.r===r&&hover?.c===c)return;hover= r>=0&&r<ROWS&&c>=0&&c<COLS?{r,c}:null;drawBackground();});
+canvas.addEventListener('pointerleave',()=>{hover=null;drawBackground();});
+canvas.addEventListener('click',e=>{if($('startOverlay').hidden===false||finished)return;canvas.focus();const p=canvasCoords(e);if(hint){clearHint();}place(p.r,p.c);});
+window.addEventListener('keydown',e=>{if(!$('startOverlay').hidden||!$('endOverlay').hidden||!current||finished)return;const code=e.key.toLowerCase();if(code==='r'){e.preventDefault();rotate();}else if(code==='h'){e.preventDefault();showHint();}else if(['arrowup','arrowdown','arrowleft','arrowright'].includes(code)&&document.activeElement===canvas){e.preventDefault();if(!hover)hover={r:3,c:3};const dr=code==='arrowup'?-1:code==='arrowdown'?1:0,dc=code==='arrowleft'?-1:code==='arrowright'?1:0;hover={r:Math.max(0,Math.min(ROWS-1,hover.r+dr)),c:Math.max(0,Math.min(COLS-1,hover.c+dc))};drawBackground();}else if((code==='enter'||code===' ')&&document.activeElement===canvas){e.preventDefault();if(hover){clearHint();place(hover.r,hover.c);}}});
+$('rotate').onclick=rotate;$('hint').onclick=showHint;$('skip').onclick=skipPiece;$('finish').onclick=endRun;$('newGame').onclick=()=>reset(false);$('startBtn').onclick=()=>{$('startOverlay').hidden=true;canvas.focus();};$('againBtn').onclick=()=>reset(false);
+reset(true);
+})();
+</script>
+</body>
+</html>
